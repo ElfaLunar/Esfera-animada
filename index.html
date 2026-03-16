@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esfera Mágica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="esfera" id="esferaMagica"></div>
+    <div class="instrucao">✨ Passe o mouse sobre a esfera ✨</div>
+
+    <script>
+        // Seleciona o elemento da esfera
+        const esfera = document.getElementById('esferaMagica');
+
+        // Função para gerar cor aleatória
+        function gerarCorAleatoria() {
+            // Gera valores aleatórios para RGB (0-255)
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+            
+            // Retorna a cor no formato rgb
+            return `rgb(${r}, ${g}, ${b})`;
+        }
+
+        // Adiciona o evento de mouseover (quando o mouse passa por cima)
+        esfera.addEventListener('mouseover', function() {
+            // Muda a cor de fundo para uma cor aleatória
+            this.style.backgroundColor = gerarCorAleatoria();
+        });
+
+        // Opcional: Quando o mouse sai, volta para a cor original
+        esfera.addEventListener('mouseout', function() {
+            this.style.backgroundColor = '#ff6b6b';
+        });
+
+        // Opcional: Para manter a última cor quando o mouse sair,
+        // comente ou remova o evento mouseout acima
+    </script>
+</body>
+</html>
